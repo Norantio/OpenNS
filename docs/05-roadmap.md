@@ -1,3 +1,11 @@
+---
+type: plan
+status: draft
+summary: Development roadmap: nine phases from specification to browser adoption, with gates and a timeline
+created: 2026-12-12
+related:
+  - ROADMAP.md
+---
 # DNS v2 development roadmap
 
 Dec 12, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for review

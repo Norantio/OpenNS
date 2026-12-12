@@ -1,3 +1,11 @@
+---
+type: spec
+status: draft
+summary: Coin-free naming chain: consensus, nonprofit validators with equal votes, funding and safeguards
+created: 2026-12-11
+related:
+  - 03-building-blocks-and-ledger.md
+---
 # Coin-free naming chain: design and governance
 
 Dec 11, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for review

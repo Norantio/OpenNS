@@ -1,3 +1,11 @@
+---
+type: spec
+status: draft
+summary: Design brief: goals, requirements, four-layer architecture, name tiers and economics
+created: 2026-12-11
+related:
+  - 01-research-survey.md
+---
 # Decentralized naming system: design brief
 
 Dec 11, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for review

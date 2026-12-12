@@ -129,7 +129,7 @@ flowchart TB
 
 ### Next steps
 
-The full plan, with every phase's steps and gates, is in the [development roadmap](docs/05-roadmap.md). The first steps are:
+The full plan, with every phase's steps and gates, is in the [development roadmap](docs/05-roadmap.md). Progress is ticked step by step in the [Roadmap checklist](docs/ROADMAP.md), with a plain-English record in [progress](docs/progress/README.md) and open questions in [open items](docs/decisions/OPEN-ITEMS.md). The first steps are:
 
 1. Simulate the name economics: squatters, real users and griefers under different fee rates and caps
 2. Draft a founding charter: admission criteria, voting rules and the public fund

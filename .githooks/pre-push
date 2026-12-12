@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the docs checker before every push. Switch on once per copy of the repo:
+#   git config core.hooksPath .githooks
+PY=python3
+command -v python3 >/dev/null 2>&1 || PY=python
+exec $PY tools/check_docs.py

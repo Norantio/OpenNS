@@ -1,3 +1,12 @@
+---
+type: spec
+status: draft
+summary: Building blocks reused from GNS, IPFS and ENS, and the choice of a purpose-built chain
+created: 2026-12-11
+related:
+  - 02-design-brief.md
+  - 04-naming-chain-governance.md
+---
 # Step 1: building blocks and ledger decisions
 
 Dec 11, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for review
