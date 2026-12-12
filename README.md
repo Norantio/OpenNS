@@ -109,6 +109,7 @@ flowchart TB
 - [x] Building blocks chosen (GNS spec, libp2p, IPFS, ENSv2 as reference)
 - [x] Ledger chosen: a purpose-built chain for global names
 - [x] Chain design and governance: coin-free, nonprofit validators, equal votes
+- [x] Development roadmap: nine phases from specification to browser adoption ([roadmap](docs/05-roadmap.md))
 
 ### Decided
 
@@ -128,6 +129,8 @@ flowchart TB
 
 ### Next steps
 
+The full plan, with every phase's steps and gates, is in the [development roadmap](docs/05-roadmap.md). The first steps are:
+
 1. Simulate the name economics: squatters, real users and griefers under different fee rates and caps
 2. Draft a founding charter: admission criteria, voting rules and the public fund
 3. Write a draft protocol spec: record format, signing and recovery rules, gateway translation
@@ -145,6 +148,7 @@ Read them in order. Each builds on the one before.
 | 2 | [Design brief](docs/02-design-brief.md) | Goals, requirements, four-layer architecture, name economics, hard problems |
 | 3 | [Building blocks and ledger decisions](docs/03-building-blocks-and-ledger.md) | What to reuse from GNS, IPFS and ENS, and the choice of a purpose-built chain |
 | 4 | [Coin-free naming chain](docs/04-naming-chain-governance.md) | Consensus, membership and funding rules, risks and safeguards |
+| 5 | [Development roadmap](docs/05-roadmap.md) | Nine phases from specification to browser adoption, with steps, deliverables, gates and a timeline |
 
 ## How to give feedback
 
