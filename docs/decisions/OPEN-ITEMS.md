@@ -39,6 +39,10 @@ Every unresolved question lives here, and nowhere else. When one is decided, `/d
 
 **OI-12 🔴 — Team and funding.** *(opened 2026-12-12)* Team size and how Phases 0 to 5 are paid for. Placeholder: grants, two to four developers. Needed before Phase 1.
 
+**OI-13 🔴 — Scoped sub-keys.** *(opened 2026-12-12, step 0.3.1)* How an owner gives a host or a CI job a key that can sign only some labels or record types, how it is revoked, and the longest record expiry allowed on delegated labels so revocation takes effect quickly. See [managing records](../06-managing-records.md#ways-to-hand-control-to-someone-else).
+
+**OI-14 🟡 — Gateway certificate trust.** *(opened 2026-12-12, step 0.3.8)* A gateway operator controls its gateway domain, so it could get a TLS certificate for an owner's gateway name. Decide the operator rules, Certificate Transparency monitoring and CAA handling that limit this until browsers resolve names natively. See [managing records](../06-managing-records.md#domain-verification-and-acme-dns-01).
+
 <!-- Format:
 **OI-01 🔴 — Short title.** *(opened YYYY-MM-DD, step N.M.S)* What's undecided, the options, and what it blocks.
 -->

@@ -19,6 +19,7 @@ Read them in order. Each builds on the one before.
 | [03-building-blocks-and-ledger.md](03-building-blocks-and-ledger.md) | What to reuse from GNS, IPFS and ENS, and the choice of a purpose-built chain |
 | [04-naming-chain-governance.md](04-naming-chain-governance.md) | The coin-free naming chain: consensus, membership and funding rules, risks and safeguards |
 | [05-roadmap.md](05-roadmap.md) | Nine phases from specification to browser adoption, with deliverables, gates and a timeline |
+| [06-managing-records.md](06-managing-records.md) | How owners manage records without a registrar, and how each of today's DNS setup methods would be replaced, with the gaps |
 
 ## Tracking
 

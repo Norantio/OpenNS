@@ -40,7 +40,9 @@ Details: [Phase 0 plan](phases/phase0.md) · [roadmap, Phase 0](05-roadmap.md#ph
   - Published as [05-roadmap.md](05-roadmap.md) (pull request 1).
 - [x] 0.1.6 Repo set up with the step roadmap, progress log, decisions tracker and docs checker (done 2026-12-12)
   - Set up with `/newproject` from `Norantio/claude-defaults`. → [progress](progress/README.md)
-- [ ] 0.1.7 Close-out review of milestone 0.1
+- [x] 0.1.7 Managing records, and how each of today's DNS setup methods would be replaced (done 2026-12-12)
+  - Published as [06-managing-records.md](06-managing-records.md), with a "Managing records" section in the [design brief](02-design-brief.md#managing-records). Opened OI-13 and OI-14.
+- [ ] 0.1.8 Close-out review of milestone 0.1
 
 ### 0.2 Decision log and open parameters
 
