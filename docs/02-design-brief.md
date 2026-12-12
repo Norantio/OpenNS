@@ -86,6 +86,47 @@ Rules for global short names, drawn from the [first research survey](01-research
 
 The exact fee rate, cap curve and grace period are placeholders to be tuned by simulation.
 
+## Duplicate names and shared links
+
+*Decided by the author, 12 Dec 2026.*
+
+Duplicates are allowed everywhere except the global tier. Every name hangs off an owner's key, so the system always knows which one is meant.
+
+| Tier | Duplicates? | How they stay distinct |
+| --- | --- | --- |
+| Personal names | Allowed: anyone can make `bakery` in their own space | Each is tied to a different key, so "bakery under Alice's key" and "bakery under Bob's key" never collide |
+| Petnames (your own nicknames) | Allowed: they exist only on your device | Your `bakery` points wherever you chose. Trusted names can chain, so `bakery.alice` means whatever Alice calls her bakery |
+| Global short names | Not allowed: exactly one of each | The naming chain stores it, and validators reject a second registration |
+
+### Rule: links carry the key
+
+A shared name must mean the same thing to the sender and the reader. Shared links therefore always carry the owner's key underneath and show a friendly label on top, such as "bakery (Alice's)".
+
+- Opening a link goes to exactly what the sender meant, whatever names the reader has saved.
+- If the label doesn't match what the reader has saved for that key, or the reader's own `bakery` points to a different key, the client shows a warning.
+- The key is part of the link, but people never need to read or type it.
+
+### Typed names
+
+When someone types a bare name themselves, it resolves in this order:
+
+1. Their own petname
+2. Names under keys they follow
+3. The global registry
+
+### Look-alikes
+
+Confusable and mixed-script names, such as `bank` written with a Cyrillic `а`, are blocked at the global tier. In the personal tiers they do little harm, because a name only matters to someone who chose to trust its key.
+
+### Why this rule
+
+Two alternatives were rejected:
+
+- **Global name first for shared links.** This is simple, but it pushes everyone toward the scarce global tier and brings back the land-grab pressure.
+- **Personal names first everywhere.** This is private and flexible, but links break whenever two people use the same name for different things. That is the main reason the GNU Name System never caught on for sharing.
+
+With key-carrying links, personal names stay fully useful and links stay reliable. A global name becomes a convenience, not a requirement, which takes demand off the scarce tier. The cost is longer links under the hood.
+
 ## Hard problems
 
 Three problems decide whether the design works. Each has a candidate answer, and none is fully solved anywhere today.

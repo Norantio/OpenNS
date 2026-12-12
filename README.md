@@ -49,6 +49,7 @@ A completely new, decentralized system, not a patch on DNS. It bridges to DNS th
 | Lost keys | **Social recovery** through guardians with a time lock, or an offline backup key. |
 | Dead sites | **Content addressed by hash** (IPFS), so anyone can mirror a site. |
 | Locked or seized sites | **No single party can freeze or transfer a name.** Global names live on a chain run by many independent nonprofits. |
+| Duplicate names | **Names hang off keys.** Personal names and petnames can repeat freely, and only the global tier is unique. Shared links carry the owner's key under a friendly label, so they always open what the sender meant. |
 | Phishing | **Opt-in shared blocklists**, look-alike warnings, and gateway rules. A blocked name stops resolving for subscribers without a central takedown. |
 | No browser support | **DNS gateways** translate `name.gateway-tld` into a lookup, run by many operators. |
 
@@ -114,6 +115,7 @@ flowchart TB
 - A completely new decentralized system rather than a patch on DNS
 - No coins or tokens of any kind
 - Validators run by regionally funded nonprofits, each with one equal vote
+- Duplicate names are allowed in the personal and petname tiers, and the global tier is unique. Shared links always carry the owner's key with a friendly label and warn on a mismatch. A typed bare name resolves to your own nickname first, then keys you follow, then the global name. Confusable and mixed-script names are blocked at the global tier. ([details](docs/02-design-brief.md#duplicate-names-and-shared-links))
 
 ### Open questions
 
