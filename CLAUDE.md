@@ -1,4 +1,4 @@
-# CLAUDE.md: DNS v2
+# CLAUDE.md: OpenNS
 
 A concept for a new, decentralized, coin-free naming system for the internet. Names can't be seized, stolen or hoarded, everyone gets unlimited free names, and names still open in today's browsers. The repo is public and is at the design stage: design documents and a roadmap, no code yet.
 

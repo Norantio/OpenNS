@@ -31,6 +31,7 @@ created: 2026-12-12
 Newest first. Each item is one bold lead-in and one plain sentence, with a link to the full story.
 
 - **12 December 2026**
+  - **Project renamed OpenNS:** the concept and its repo now go by OpenNS instead of DNS v2, and every doc and link uses the new name. → [README](../../README.md)
   - **Solutions chosen for the record-management gaps (step 0.2.7 done):** layered defences against gateway certificates, a linked domain for email, client-side steering and failover, and reverse DNS kept in PTR with a matched claim. → [06-managing-records.md](../06-managing-records.md#summary)
   - **Managing records written up (step 0.1.7 done):** how owners edit records with their key instead of a registrar, and how this system would replace each of today's DNS setup methods, with an honest list of gaps. → [06-managing-records.md](../06-managing-records.md)
   - **Project system set up (step 0.1.6 done):** the step roadmap, this progress log, the open-items tracker, the Ideas Inbox and the docs checker are in place, and the decisions made so far are logged. → [Roadmap](../ROADMAP.md)

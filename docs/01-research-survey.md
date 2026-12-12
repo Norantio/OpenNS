@@ -13,7 +13,7 @@ Dec 11, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for re
 
 Names are scarce because ownership is close to permanent and cheap to keep. There is no shortage of characters. A .com name costs $10.97 a year wholesale, and roughly a third of sampled .com names show no use at all. Every alternative namespace tried so far, from Namecoin to ENS, has repeated the land grab, because squatting is an incentive problem, not a technology problem.
 
-The approaches fall into four families: policy rules, pricing mechanisms, alternative namespaces, and designs that make global names matter less. No live system yet combines demand-based holding costs with compatibility with today's browsers. That gap is the most promising opening for a DNS v2 concept.
+The approaches fall into four families: policy rules, pricing mechanisms, alternative namespaces, and designs that make global names matter less. No live system yet combines demand-based holding costs with compatibility with today's browsers. That gap is the most promising opening for OpenNS.
 
 ## The problem in numbers
 

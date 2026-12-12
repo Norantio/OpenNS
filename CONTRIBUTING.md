@@ -6,8 +6,8 @@ Thanks for reviewing. This project is at the concept stage, so the most valuable
 
 | You want to... | Use |
 | --- | --- |
-| Ask a question or float an idea | [Discussions](https://github.com/Norantio/dns-v2/discussions) |
-| Report a flaw in the design, a wrong fact or a dead link | [Issues](https://github.com/Norantio/dns-v2/issues) |
+| Ask a question or float an idea | [Discussions](https://github.com/Norantio/OpenNS/discussions) |
+| Report a flaw in the design, a wrong fact or a dead link | [Issues](https://github.com/Norantio/OpenNS/issues) |
 | Fix wording or add a source | A pull request editing `docs/` |
 
 ## Good feedback
