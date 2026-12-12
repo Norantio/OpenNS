@@ -190,7 +190,7 @@ A gateway that lies about CAA for its own domain can still get a certificate, bu
 
 **Solution: linked domain now, native later** *(decided 2026-12-12)*.
 
-1. **Linked domain.** You link a domain you already have in today's DNS, such as `bakery.com`, to your name. The link needs a record on both sides: your zone names the domain, and the domain carries a TXT record at `_dnsv2.bakery.com` with your zone key. Clients treat the pair as one identity only when both records agree, so nobody can claim your domain, or your name, alone. Email stays on the linked domain, where delivery and sender reputation already work.
+1. **Linked domain.** You link a domain you already have in today's DNS, such as `bakery.com`, to your name. The link needs a record on both sides: your zone names the domain, and the domain carries a TXT record at `_openns.bakery.com` with your zone key. Clients treat the pair as one identity only when both records agree, so nobody can claim your domain, or your name, alone. Email stays on the linked domain, where delivery and sender reputation already work.
 2. **Gateway mail records.** Gateways also serve your MX, SPF, DKIM and DMARC records for `name.gateway-tld`. That is enough for receiving mail, and for small senders who accept weaker delivery.
 3. **Native mail later.** Plugins for mail servers and a standard way for them to resolve native names are part of the bridges with today's DNS in step 8.1.6.
 
@@ -281,7 +281,7 @@ These are the places where this system does worse than today's DNS, or depends o
 
 ## What this adds to the specs
 
-- **Record format (step 0.3.2):** the alias rules, including an address-only alias at the top of a zone; HTTPS and SVCB priorities, weights and region hints; the linked-domain record and its `_dnsv2` TXT counterpart; the signed address claim; the optional contact record; expiry rules for delegated and steered labels; and an import format for zone files.
+- **Record format (step 0.3.2):** the alias rules, including an address-only alias at the top of a zone; HTTPS and SVCB priorities, weights and region hints; the linked-domain record and its `_openns` TXT counterpart; the signed address claim; the optional contact record; expiry rules for delegated and steered labels; and an import format for zone files.
 - **Keys and identity (step 0.3.1):** scoped sub-keys and their revocation (OI-13), and the optional transfer time lock.
 - **Resolution (step 0.3.5):** how the client chooses and races servers, and how it marks labels handed to today's DNS.
 - **Gateway (step 0.3.8):** serving TXT, MX, CAA and other records to today's DNS; the default no-issuance CAA; operator rules; and how a cheating gateway is delisted.

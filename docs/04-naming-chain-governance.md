@@ -62,7 +62,7 @@ The rules aim for a membership that is spread out, run by nonprofits, and imposs
 | Removal | Double-signing is detected and penalized automatically; other breaches need a two-thirds vote | Misconduct has a consequence without a central authority |
 | Public fund | Name fees cover shared costs and support nonprofits in regions that can't fund one | Poorer regions aren't left out |
 
-> **Open question for the author:** the 10% regional cap and the number of validators at launch are placeholders and have not been set yet. Feedback on both is welcome in [Discussions](https://github.com/Norantio/dns-v2/discussions).
+> **Open question for the author:** the 10% regional cap and the number of validators at launch are placeholders and have not been set yet. Feedback on both is welcome in [Discussions](https://github.com/Norantio/OpenNS/discussions).
 
 The 10% cap is a placeholder. Region boundaries could start from the five RIR service regions and split further as membership grows.
 

@@ -6,13 +6,13 @@ created: 2026-12-12
 related:
   - ROADMAP.md
 ---
-# DNS v2 development roadmap
+# OpenNS development roadmap
 
 Dec 12, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for review
 
 ## Overview
 
-DNS v2 goes from written design to public launch in nine phases over roughly three to four years, and browser adoption continues after that. Every phase ends with a gate: a short list of checks that must pass before the next phase starts. No code is written until Phase 0 has produced a reviewed specification.
+OpenNS goes from written design to public launch in nine phases over roughly three to four years, and browser adoption continues after that. Every phase ends with a gate: a short list of checks that must pass before the next phase starts. No code is written until Phase 0 has produced a reviewed specification.
 
 The estimates assume a small core team of two to four developers, plus outside help for audits, law and governance. A larger team shortens the build phases but not the governance and legal work, which depends on outside organizations.
 
@@ -237,7 +237,7 @@ Phase 8 moves names from gateways and extensions into browsers and operating sys
 3. **Work with browser makers.** Start with browsers that have already shipped support for other decentralized naming systems, then approach the larger engines with usage data from the pilot and launch. Offer a ready-to-use library and the security audits.
 4. **Standards work.** Write IETF Internet-Drafts for the record format, the link format and resolution. Register a URI scheme with IANA for key-carrying links. Consider [RFC 9476](https://www.rfc-editor.org/rfc/rfc9476.html), which reserves `.alt` for names outside DNS, as the suffix for native names.
 5. **Secure connections without a gateway.** Define how a browser trusts a site reached by a key-based name, either by checking the key directly or through an agreed way to get certificates.
-6. **Bridges with today's DNS.** A record that lets a current domain point to a DNS v2 name, and a way for domain holders to prove they own a domain so they can link it to their key.
+6. **Bridges with today's DNS.** A record that lets a current domain point to a OpenNS name, and a way for domain holders to prove they own a domain so they can link it to their key.
 7. **Track adoption.** Monthly published figures for active names, lookups, gateway share against native resolution, and the number of browsers and operating systems with built-in support.
 
 **Deliverables:** extensions and apps on all major platforms, OS resolver packages, Internet-Drafts, registered URI scheme, DNS bridge record, adoption reports.

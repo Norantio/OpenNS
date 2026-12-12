@@ -1,4 +1,6 @@
-# DNS v2: a decentralized, coin-free naming system
+# OpenNS: a decentralized, coin-free naming system
+
+*OpenNS was called DNS v2 until December 2026. Old links to `Norantio/dns-v2` redirect here.*
 
 A concept for a new naming system for the internet. Names can't be seized, stolen or hoarded, everyone gets unlimited free names, and names still open in today's browsers.
 
@@ -155,8 +157,8 @@ Read them in order. Each builds on the one before.
 
 ## How to give feedback
 
-- **Questions, ideas and open-ended debate:** start a thread in [Discussions](https://github.com/Norantio/dns-v2/discussions).
-- **A specific flaw, error or broken source:** open an [issue](https://github.com/Norantio/dns-v2/issues/new/choose) and name the document and section.
+- **Questions, ideas and open-ended debate:** start a thread in [Discussions](https://github.com/Norantio/OpenNS/discussions).
+- **A specific flaw, error or broken source:** open an [issue](https://github.com/Norantio/OpenNS/issues/new/choose) and name the document and section.
 - **Suggested wording or corrections:** open a pull request against the Markdown in `docs/`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for more. Critical reviews are the most useful kind, especially of the economics and governance.

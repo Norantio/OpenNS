@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Questions and open-ended ideas
-    url: https://github.com/Norantio/dns-v2/discussions
+    url: https://github.com/Norantio/OpenNS/discussions
     about: Start a discussion instead of an issue
