@@ -1,0 +1,4 @@
+# Keep line endings consistent between Windows and Linux.
+* text=auto
+*.sh text eol=lf
+.githooks/* text eol=lf

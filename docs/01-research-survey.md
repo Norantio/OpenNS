@@ -1,3 +1,10 @@
+---
+type: overview
+status: draft
+summary: Research survey: why names are scarce, existing approaches, comparison and gaps
+created: 2026-12-11
+related: []
+---
 # Domain name scarcity: research survey
 
 Dec 11, 2026 · [@Norantio](https://github.com/Norantio) · Status: draft for review
