@@ -21,7 +21,14 @@ In this system the owner's key does the registrar's job. You edit records in an 
 - **Edits are free and fast.** Changing a record means publishing a newly signed list. It takes seconds and has no chain fee, because the chain is not involved.
 - **Hosts get limited, revocable access.** You can hand a hosting provider a part of your name, such as `www`, without ever giving it the power to transfer the name.
 
-Most of what people do with DNS today carries over directly. The real gaps are answers that change per visitor (GeoDNS), reverse lookups for IP addresses, email delivery to servers that only speak today's DNS, and the trust placed in gateway operators while browsers rely on gateways. Each gap is covered in its section and collected in [Gaps and open questions](#gaps-and-open-questions).
+Most of what people do with DNS today carries over directly. Four things don't, and each now has a chosen solution (decided 2026-12-12):
+
+- **Gateway certificates:** layered defences stop a gateway operator from getting a certificate for your name. See [Domain verification](#domain-verification-and-acme-dns-01).
+- **Email:** you link a domain in today's DNS and keep email there for now, with native mail later. See [Email](#email-authentication-spf-dkim-dmarc).
+- **Per-visitor answers and failover:** the client picks among your servers, and a single label can still use today's GeoDNS. See [Traffic steering](#traffic-steering-geodns-load-balancing-and-failover).
+- **Reverse DNS:** PTR records stay where they are, and a signed address claim shows your name only when the PTR record agrees. See [Reverse DNS](#reverse-dns).
+
+The smaller gaps are collected in [Gaps and open questions](#gaps-and-open-questions).
 
 ## How records work here
 
@@ -162,7 +169,16 @@ Each method below says how it works today, how this system would do the same job
 
 **Here.** For services that know the system, verification is simpler and stronger: you sign the service's challenge with your zone key, or the service checks a signed TXT record directly. For services that only speak today's DNS, a gateway answers their DNS queries for `name.gateway-tld` with the TXT records from your zone, so a CA can issue a certificate for the gateway form of your name.
 
-**Weaker here.** The gateway form of a name is under the gateway operator's domain. That operator could also pass a DNS-01 challenge for it, so a dishonest operator could get a certificate for your name on its gateway. Certificate Transparency logs would show it, and several independent gateways spread the risk, but this trust is real until browsers resolve names natively. The gateway spec (step 0.3.8) needs rules and monitoring for it (OI-14).
+**Weaker here.** The gateway form of a name is under the gateway operator's domain. That operator could pass a DNS-01 challenge for it too, so a dishonest operator could get a certificate for your name on its gateway.
+
+**Solution: layered defences** *(decided 2026-12-12)*. No single layer is enough, but together they make cheating both hard and visible.
+
+1. **CAA from your zone.** Your zone carries a CAA record that names your certificate authority and, using the `accounturi` parameter of [RFC 8657](https://www.rfc-editor.org/rfc/rfc8657.html), your own ACME account. Gateways must serve it unchanged for your gateway name, so a CA refuses anyone else's account, including the gateway's. The key manager app adds this record for you when you ask for a certificate. A zone with no CAA record gets a gateway-served CAA that allows no issuance at all.
+2. **Certificate Transparency alerts.** Every public certificate is logged. Your key manager app watches the logs for your gateway names and alerts you to any certificate not issued to your account. Independent monitors check all gateway names against their zones, and a gateway caught cheating is dropped from the extension's and gateway directory's list of trusted gateways.
+3. **Key check in the extension and native clients.** Your zone carries a TLSA record with your server's key. The extension and native clients check the server's key against it, so a certificate obtained by a gateway fails for them whatever the CA says.
+4. **Several independent gateways.** Your name has a form under each gateway, so a dishonest operator can only touch its own form.
+
+A gateway that lies about CAA for its own domain can still get a certificate, but it is caught by the logs and loses its listing. The rest of the risk goes away as browsers resolve names natively. The gateway spec (step 0.3.8) sets the operator rules and the default CAA.
 
 ### Email authentication: SPF, DKIM, DMARC
 
@@ -170,7 +186,13 @@ Each method below says how it works today, how this system would do the same job
 
 **Here.** All of these are MX and TXT records, so they carry over unchanged in your zone. A mail provider that needs to rotate DKIM keys can hold a scoped sub-key for its `_domainkey` labels.
 
-**Weaker here.** This is a large gap at first. Mail servers resolve today's DNS, not this system. Mail to `you@name.gateway-tld` would work only if a gateway serves those records, and big mail providers judge senders partly by the reputation of the domain, which a shared gateway domain makes hard. Until mail software supports native names, most people will keep email on a domain in today's DNS and use this system for websites and links. Bridges with today's DNS are step 8.1.6.
+**Weaker here.** Mail servers resolve today's DNS, not this system. Mail to `you@name.gateway-tld` works only if a gateway serves those records, and big mail providers judge senders partly by the reputation of the domain, which a shared gateway domain makes hard.
+
+**Solution: linked domain now, native later** *(decided 2026-12-12)*.
+
+1. **Linked domain.** You link a domain you already have in today's DNS, such as `bakery.com`, to your name. The link needs a record on both sides: your zone names the domain, and the domain carries a TXT record at `_dnsv2.bakery.com` with your zone key. Clients treat the pair as one identity only when both records agree, so nobody can claim your domain, or your name, alone. Email stays on the linked domain, where delivery and sender reputation already work.
+2. **Gateway mail records.** Gateways also serve your MX, SPF, DKIM and DMARC records for `name.gateway-tld`. That is enough for receiving mail, and for small senders who accept weaker delivery.
+3. **Native mail later.** Plugins for mail servers and a standard way for them to resolve native names are part of the bridges with today's DNS in step 8.1.6.
 
 ### Traffic steering: GeoDNS, load balancing and failover
 
@@ -182,7 +204,16 @@ Each method below says how it works today, how this system would do the same job
 - **Anycast and CDNs.** Point at a CDN's addresses, which already route each visitor to a nearby server without help from DNS.
 - **Delegate one label to a steering service.** A provider with a sub-key for `www` re-signs records when health checks fail. A GNS2DNS record can also hand a label to a provider's GeoDNS servers in today's DNS.
 
-**Weaker here.** Per-visitor answers are not possible from a signed list, and failover is only as fast as the expiry you set. Short expiries mean more republishing traffic. The resolver and gateway work in Phase 2 should measure how short an expiry the network can carry.
+**Weaker here.** A signed list can't give per-visitor answers, and changing it is only as fast as the expiry you set.
+
+**Solution: the client picks, with a fallback hatch** *(decided 2026-12-12)*. Steering moves from the DNS server to the client, which can see for itself which server answers.
+
+1. **List every server.** HTTPS and SVCB records list all your servers with a priority, an optional weight for spreading load, and a region hint such as `eu-west`.
+2. **The client chooses.** The resolver library prefers servers in or near its own region, races the top candidates as browsers already do with [Happy Eyeballs](https://www.rfc-editor.org/rfc/rfc8305.html), remembers which ones failed, and moves to the next at once. Failover therefore happens in the client within a second, without waiting for any record to change. Gateways do the same on behalf of stock browsers.
+3. **Hosts re-sign for long outages.** A host holding a scoped sub-key for the label can drop a dead server from the list. Steered labels use short expiries, with a floor the spec sets after the Phase 2 measurements.
+4. **Fallback hatch.** A label that needs a provider's GeoDNS can still be handed to it with a GNS2DNS record. Clients mark such a label as not signed end to end.
+
+Region hints are less precise than a provider's GeoDNS, and weights spread load only on average. CDNs and anycast cover the cases that need more.
 
 ### Split horizon and private names
 
@@ -198,7 +229,9 @@ Each method below says how it works today, how this system would do the same job
 
 **Here.** There is no reverse map. A server can publish a signed claim that its key runs a certain address, but only the holder of the IP block can prove that address is theirs.
 
-**Weaker here.** This stays with today's DNS and the regional internet registries. It mostly matters for email and network troubleshooting.
+**Weaker here.** Only the holder of the IP block can prove an address is theirs, and today they do that with PTR records.
+
+**Solution: keep PTR, add a matched claim** *(decided 2026-12-12)*. PTR records stay with IP holders in today's DNS. Your zone may carry a signed address claim listing the IP addresses your servers use. Tools such as the command-line tool, logs and mail checks show your name for an address only when both sides agree: your zone claims the address, and the address's PTR record points to your linked domain or to a gateway form of your name. A claim alone shows nothing, so nobody can attach your name to an address they don't control.
 
 ### TTLs, caching and propagation
 
@@ -236,11 +269,11 @@ These are the places where this system does worse than today's DNS, or depends o
 
 | Gap | Why | Mitigation | Where it's handled |
 | --- | --- | --- | --- |
-| Per-visitor answers (GeoDNS) | Signed record lists are the same for everyone | Client-side choice among several addresses, CDNs, or a label delegated to a steering service | Steps 0.3.2 and 2.1.11 |
-| Fast failover | Bounded by record expiry and republishing | Short expiries on steered labels, plus several addresses | Step 2.1.11 |
-| Email delivery | Mail servers use today's DNS, and sender reputation sticks to domains | Keep email on today's DNS at first; serve records through gateways; bridges later | Step 8.1.6 |
-| Gateway trust for certificates | The gateway operator controls the gateway domain and could get a certificate for your gateway name | Several independent gateways, Certificate Transparency monitoring, operator rules, native resolution | Step 0.3.8, OI-14 |
-| Reverse DNS | Only IP block holders can prove an address | Leave it with today's DNS | Not planned |
+| Per-visitor answers (GeoDNS) | Signed record lists are the same for everyone | Decided: the client picks by region hint, priority and weight; GNS2DNS hatch for single labels | Steps 0.3.2, 0.3.5 and 2.1.11 |
+| Fast failover | Bounded by record expiry and republishing | Decided: clients race servers and fail over at once; hosts re-sign for long outages | Steps 0.3.5 and 2.1.11 |
+| Email delivery | Mail servers use today's DNS, and sender reputation sticks to domains | Decided: linked domain in today's DNS; gateway mail records; native mail later | Steps 0.3.2, 0.3.8 and 8.1.6 |
+| Gateway trust for certificates | The gateway operator controls the gateway domain and could get a certificate for your gateway name | Decided: CAA bound to your account, CT alerts, TLSA check in clients, several gateways | Step 0.3.8 |
+| Reverse DNS | Only IP block holders can prove an address | Decided: keep PTR; signed address claim shown only when PTR agrees | Step 0.3.2 |
 | Always-on publishing | Records expire unless republished | Republishing services that never hold the key | Step 0.3.2 |
 | Revocation delay for sub-keys | Old signed records stay valid until they expire | Short expiries on delegated labels | OI-13 |
 | Lost keys | No account to reset | Guardians, time lock and backup key | OI-09 |
@@ -248,9 +281,10 @@ These are the places where this system does worse than today's DNS, or depends o
 
 ## What this adds to the specs
 
-- **Record format (step 0.3.2):** the alias rules, including an address-only alias at the top of a zone; HTTPS and SVCB priorities; the optional contact record; expiry rules for delegated labels; and an import format for zone files.
+- **Record format (step 0.3.2):** the alias rules, including an address-only alias at the top of a zone; HTTPS and SVCB priorities, weights and region hints; the linked-domain record and its `_dnsv2` TXT counterpart; the signed address claim; the optional contact record; expiry rules for delegated and steered labels; and an import format for zone files.
 - **Keys and identity (step 0.3.1):** scoped sub-keys and their revocation (OI-13), and the optional transfer time lock.
-- **Gateway (step 0.3.8):** serving TXT, MX and other records to today's DNS, and the certificate trust rules (OI-14).
+- **Resolution (step 0.3.5):** how the client chooses and races servers, and how it marks labels handed to today's DNS.
+- **Gateway (step 0.3.8):** serving TXT, MX, CAA and other records to today's DNS; the default no-issuance CAA; operator rules; and how a cheating gateway is delisted.
 - **Key manager app and command-line tool (step 2.1.9):** zone-file import, plugins for octoDNS, DNSControl and Terraform, and a republishing service API.
 
 ## Sources
@@ -258,6 +292,8 @@ These are the places where this system does worse than today's DNS, or depends o
 - [RFC 9498: The GNU Name System](https://www.rfc-editor.org/rfc/rfc9498.html)
 - [IPFS docs: IPNS](https://docs.ipfs.tech/concepts/ipns)
 - [IETF draft: DELEG](https://datatracker.ietf.org/doc/draft-ietf-deleg/)
+- [RFC 8657: CAA account and method binding](https://www.rfc-editor.org/rfc/rfc8657.html)
+- [RFC 8305: Happy Eyeballs version 2](https://www.rfc-editor.org/rfc/rfc8305.html)
 - [Let's Encrypt: DNS-PERSIST-01](https://letsencrypt.org/2026/02/18/dns-persist-01)
 - [Google Trust Services: DNS-PERSIST-01 support](https://developers.google.com/public-key-infrastructure/updates/september2026-dns-persist-01)
 - [octoDNS](https://github.com/octodns/octodns)
