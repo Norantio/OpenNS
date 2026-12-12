@@ -110,6 +110,7 @@ flowchart TB
 - [x] Ledger chosen: a purpose-built chain for global names
 - [x] Chain design and governance: coin-free, nonprofit validators, equal votes
 - [x] Development roadmap: nine phases from specification to browser adoption ([roadmap](docs/05-roadmap.md))
+- [x] Managing records, and how each of today's DNS setup methods would be replaced ([details](docs/06-managing-records.md))
 
 ### Decided
 
@@ -149,6 +150,7 @@ Read them in order. Each builds on the one before.
 | 3 | [Building blocks and ledger decisions](docs/03-building-blocks-and-ledger.md) | What to reuse from GNS, IPFS and ENS, and the choice of a purpose-built chain |
 | 4 | [Coin-free naming chain](docs/04-naming-chain-governance.md) | Consensus, membership and funding rules, risks and safeguards |
 | 5 | [Development roadmap](docs/05-roadmap.md) | Nine phases from specification to browser adoption, with steps, deliverables, gates and a timeline |
+| 6 | [Managing records and replacing today's DNS setup](docs/06-managing-records.md) | How owners edit records with their key instead of a registrar, and how each of today's DNS setup methods would be replaced, with the gaps |
 
 ## How to give feedback
 

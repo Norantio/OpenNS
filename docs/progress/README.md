@@ -10,7 +10,7 @@ created: 2026-12-12
 
 <!-- Rewritten at the end of every session by /handoff. Keep it to a few lines. -->
 
-**12 December 2026.** The design docs and the nine-phase roadmap are published, and the repo now uses the step system. **Current step:** 0.1.7, the close-out review of the published design. **Next:** start milestone 0.2 by proposing values for the open parameters (OI-01 to OI-05), then the specs in 0.3. No code is written until the Phase 0 gate passes.
+**12 December 2026.** The design docs and the nine-phase roadmap are published, and the repo now uses the step system. Records management and a survey of today's DNS setup methods are written up. **Current step:** 0.1.8, the close-out review of the published design. **Next:** start milestone 0.2 by proposing values for the open parameters (OI-01 to OI-05), then the specs in 0.3. No code is written until the Phase 0 gate passes.
 
 ## Phases
 
@@ -31,6 +31,7 @@ created: 2026-12-12
 Newest first. Each item is one bold lead-in and one plain sentence, with a link to the full story.
 
 - **12 December 2026**
+  - **Managing records written up (step 0.1.7 done):** how owners edit records with their key instead of a registrar, and how this system would replace each of today's DNS setup methods, with an honest list of gaps. → [06-managing-records.md](../06-managing-records.md)
   - **Project system set up (step 0.1.6 done):** the step roadmap, this progress log, the open-items tracker, the Ideas Inbox and the docs checker are in place, and the decisions made so far are logged. → [Roadmap](../ROADMAP.md)
   - **Development roadmap published (step 0.1.5 done):** nine phases from specification to browser adoption, with public launch about 30 months in. → [05-roadmap.md](../05-roadmap.md)
 - **11 December 2026**

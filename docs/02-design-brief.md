@@ -135,6 +135,18 @@ Two alternatives were rejected:
 
 With key-carrying links, personal names stay fully useful and links stay reliable. A global name becomes a convenience, not a requirement, which takes demand off the scarce tier. The cost is longer links under the hood.
 
+## Managing records
+
+The owner's key does the registrar's job. You edit records in an app, the app signs them with your key, and nobody else can change them. The full comparison with today's DNS setup methods, and the gaps, is in [Managing records and replacing today's DNS setup](06-managing-records.md).
+
+- **Where records live.** For a global name, the naming chain holds only which key owns it and which zone key signs its records. The records themselves, such as addresses, mail and text records, sit in the owner's zone: a small signed list published to the peer-to-peer network. Personal names work the same way without the chain.
+- **Changing a record** means publishing a newly signed list. It takes seconds and has no chain fee.
+- **Pointing at an IP address.** Add an address record, as with A or AAAA today: `bakery → 203.0.113.5`.
+- **Pointing at a hosting provider.** Either add an alias record that points at the host's name or key, like a CNAME, so the host can change its servers without you; or delegate a label such as `www` to the host's key, or give it a scoped sub-key that can sign only certain records. You can revoke either at any time, and the host can never transfer your name.
+- **Content-addressed sites.** For content on IPFS, add a content record instead of an address.
+- **Keeping records online.** Signed records expire unless republished. Your own device, or a republishing service that stores the signed records but never holds your key, keeps them live.
+- **Dashboards are optional.** Registrars and hosting companies can still offer registrar-style panels as a convenience, but they hold no power over the name.
+
 ## Hard problems
 
 Three problems decide whether the design works. Each has a candidate answer, and none is fully solved anywhere today.
