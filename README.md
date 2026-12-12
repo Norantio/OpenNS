@@ -118,6 +118,7 @@ flowchart TB
 - No coins or tokens of any kind
 - Validators run by regionally funded nonprofits, each with one equal vote
 - Duplicate names are allowed in the personal and petname tiers, and the global tier is unique. Shared links always carry the owner's key with a friendly label and warn on a mismatch. A typed bare name resolves to your own nickname first, then keys you follow, then the global name. Confusable and mixed-script names are blocked at the global tier. ([details](docs/02-design-brief.md#duplicate-names-and-shared-links))
+- Gaps in replacing today's DNS setup: layered defences stop gateways getting certificates for your name, email uses a linked domain for now, clients pick among servers for steering and failover, and reverse DNS stays in PTR with a matched claim ([details](docs/06-managing-records.md#summary))
 
 ### Open questions
 

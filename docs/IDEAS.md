@@ -10,4 +10,4 @@ Ideas that came up while working on something else. Nothing here is decided or s
 
 <!-- Format: - **Short title** (YYYY-MM-DD, during step N.M.S): one or two sentences. -->
 
-*Empty for now.*
+- **RPKI-signed reverse records** (2026-12-12, during step 0.2.7): IP holders could sign a binding from their address block to a zone key with an RPKI Signed Checklist ([RFC 9323](https://www.rfc-editor.org/rfc/rfc9323.html)), making reverse lookups native. Needs ISPs and registries to take part.

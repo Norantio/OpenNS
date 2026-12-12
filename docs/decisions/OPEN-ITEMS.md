@@ -41,8 +41,6 @@ Every unresolved question lives here, and nowhere else. When one is decided, `/d
 
 **OI-13 🔴 — Scoped sub-keys.** *(opened 2026-12-12, step 0.3.1)* How an owner gives a host or a CI job a key that can sign only some labels or record types, how it is revoked, and the longest record expiry allowed on delegated labels so revocation takes effect quickly. See [managing records](../06-managing-records.md#ways-to-hand-control-to-someone-else).
 
-**OI-14 🟡 — Gateway certificate trust.** *(opened 2026-12-12, step 0.3.8)* A gateway operator controls its gateway domain, so it could get a TLS certificate for an owner's gateway name. Decide the operator rules, Certificate Transparency monitoring and CAA handling that limit this until browsers resolve names natively. See [managing records](../06-managing-records.md#domain-verification-and-acme-dns-01).
-
 <!-- Format:
 **OI-01 🔴 — Short title.** *(opened YYYY-MM-DD, step N.M.S)* What's undecided, the options, and what it blocks.
 -->
@@ -60,3 +58,7 @@ Decisions made before this tracker existed are logged here too, so the full reco
 | 2026-12-11 | Name resolution | Option C: duplicates allowed in personal and petname tiers, global tier unique; shared links carry owner key plus friendly label with a mismatch warning; typed names resolve own nickname, then followed keys, then global; confusables blocked at the global tier | [Design brief](../02-design-brief.md), README |
 | 2026-12-12 | Docs licence | Design docs are published in the public repo under CC BY 4.0, with feedback through Issues and Discussions | [LICENSE](../../LICENSE), [CONTRIBUTING](../../CONTRIBUTING.md) |
 | 2026-12-12 | Project system | The repo uses the step roadmap, progress log and decisions tracker from `Norantio/claude-defaults`, with every change by pull request | [CLAUDE.md](../../CLAUDE.md), [Roadmap](../ROADMAP.md) |
+| 2026-12-12 | OI-14 Gateway certificate trust | Layered defences: CAA bound to the owner's ACME account (RFC 8657) served unchanged by gateways, no-issuance CAA by default, CT alerts in the owner's app and independent monitors that get cheating gateways delisted, TLSA checks in clients, several gateways | [Managing records](../06-managing-records.md#domain-verification-and-acme-dns-01) |
+| 2026-12-12 | Email | Linked domain in today's DNS, confirmed by records on both sides, carries email for now; gateways serve mail records; native mail support later (step 8.1.6) | [Managing records](../06-managing-records.md#email-authentication-spf-dkim-dmarc) |
+| 2026-12-12 | Traffic steering and failover | Clients pick among listed servers by region hint, priority and weight, race them and fail over at once; hosts with a scoped sub-key re-sign for long outages; GNS2DNS remains as a hatch for single labels | [Managing records](../06-managing-records.md#traffic-steering-geodns-load-balancing-and-failover) |
+| 2026-12-12 | Reverse DNS | PTR stays with IP holders; a zone's signed address claim is shown only when the address's PTR record agrees | [Managing records](../06-managing-records.md#reverse-dns) |

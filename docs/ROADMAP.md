@@ -55,7 +55,9 @@ Each parameter gets a proposed value, a reason, and a range for the simulation i
 - [ ] 0.2.4 Holding-fee rate, fee cap curve, minimum fee, grace period and auction shape (OI-04)
 - [ ] 0.2.5 Minimum length and allowed scripts for global names, and launch rules for global names (OI-05, OI-10)
 - [ ] 0.2.6 Abuse handling and key recovery options (OI-08, OI-09)
-- [ ] 0.2.7 Close-out review of milestone 0.2
+- [x] 0.2.7 Solutions for the record-management gaps: gateway certificates, email, traffic steering and failover, reverse DNS (done 2026-12-12)
+  - Written into [06-managing-records.md](06-managing-records.md) and logged in [OPEN-ITEMS](decisions/OPEN-ITEMS.md#resolved-log); OI-14 closed.
+- [ ] 0.2.8 Close-out review of milestone 0.2
 
 ### 0.3 Specifications
 
